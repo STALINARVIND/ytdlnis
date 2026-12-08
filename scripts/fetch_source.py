@@ -36,12 +36,16 @@ def get(url: str, timeout: int = 45) -> bytes:
         return response.read()
 
 
-def curl(url: str, dest: Path, timeout: int = 420) -> None:
+def curl(url: str, dest: Path, timeout: int = 240) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
+    # HTTP/2 through the Invidious proxy dies mid-file. HTTP/1.1 + resume is reliable,
+    # and a smaller 360p file finishes before the proxy drops the stream.
     subprocess.run(
         [
-            "curl", "-L", "--fail", "--retry", "2", "--retry-delay", "2",
-            "--max-time", str(timeout), "-A", UA, "-o", str(dest), url,
+            "curl", "-L", "--fail", "--http1.1", "-C", "-",
+            "--retry", "6", "--retry-all-errors", "--retry-delay", "2",
+            "--speed-limit", "20000", "--speed-time", "25",
+            "--max-time", str(timeout), "-sS", "-A", UA, "-o", str(dest), url,
         ],
         check=True,
     )
@@ -90,10 +94,13 @@ def invidious_bases() -> list[str]:
 
 def quality_rank(label: str) -> int:
     label = label or ""
-    for pref, rank in (("720", 0), ("480", 1), ("360", 2), ("1080", 3), ("240", 4)):
+    # Prefer a small progressive file. 720p60 is ~500MB and the proxy drops it.
+    if "60" in label:
+        return 9
+    for pref, rank in (("360", 0), ("480", 1), ("240", 2), ("144", 3), ("720", 4), ("1080", 5)):
         if pref in label:
             return rank
-    return 5
+    return 6
 
 
 def save_caption(url: str, base: str) -> None:
@@ -175,7 +182,10 @@ def try_invidious(base: str) -> bool:
         audios = [s for s in adaptive if s.get("url") and ("audio" in str(s.get("type", "")).lower() or s.get("audioQuality"))]
         videos = [s for s in videos if "avc1" in str(s.get("type", "")).lower() or "mp4" in str(s.get("container", "")).lower() or "video/mp4" in str(s.get("type", "")).lower()] or videos
         videos.sort(key=lambda s: quality_rank(str(s.get("qualityLabel") or "")))
-        audios.sort(key=lambda s: 0 if "mp4" in str(s.get("type", "")).lower() or "m4a" in str(s.get("container", "")).lower() else 1)
+        audios.sort(key=lambda s: (
+            0 if "MEDIUM" in str(s.get("audioQuality") or "") else 1,
+            0 if "mp4" in str(s.get("type", "")).lower() or "m4a" in str(s.get("container", "")).lower() else 1,
+        ))
         if not videos or not audios:
             print(" missing video or audio adaptive stream", flush=True)
             return False
@@ -241,17 +251,19 @@ def main() -> None:
             if try_invidious(base):
                 print("OK", base, flush=True)
                 return
+        except subprocess.CalledProcessError as exc:
+            print(" FAIL", base, "download exit", exc.returncode, flush=True)
         except Exception as exc:
-            print(" FAIL", base, type(exc).__name__, exc, flush=True)
-            errors.append(str(exc))
+            print(" FAIL", base, type(exc).__name__, str(exc)[:180], flush=True)
     for base in PIPED:
         try:
             if try_piped(base):
                 print("OK", base, flush=True)
                 return
+        except subprocess.CalledProcessError as exc:
+            print(" FAIL", base, "download exit", exc.returncode, flush=True)
         except Exception as exc:
-            print(" FAIL", base, type(exc).__name__, exc, flush=True)
-            errors.append(str(exc))
+            print(" FAIL", base, type(exc).__name__, str(exc)[:180], flush=True)
     print("all mirrors failed", flush=True)
     sys.exit(1)
 
