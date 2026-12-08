@@ -6,6 +6,7 @@ on:
     paths:
       - scripts/make_viral_clips.py
       - scripts/overlay_text.py
+      - scripts/fetch_source.py
       - .github/workflows/viral-clips.yml
   workflow_dispatch:
 
@@ -55,17 +56,8 @@ jobs:
           {
             echo "=== curl youtube ==="
             curl -sS -I -L --max-time 25 "$url" | head -30
-            echo "=== yt-dlp verbose ==="
-            yt-dlp -v --no-playlist --retries 3 --fragment-retries 3 \
-              --js-runtimes node \
-              --extractor-args "youtube:player_client=default,web,android" \
-              -f "bv*[height<=720]+ba/b[height<=720]/b" \
-              --merge-output-format mp4 \
-              --write-subs --write-auto-subs \
-              --sub-langs "kn,en" \
-              --sub-format "json3/vtt/best" \
-              -o "work/source.%(ext)s" \
-              "$url"
+            echo "=== mirror download ==="
+            python3 -u scripts/fetch_source.py
             echo "=== exit $? ==="
             ls -lh work || true
           } > work/download.log 2>&1
