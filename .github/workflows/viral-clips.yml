@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
   actions: write
 
 jobs:
@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
 
       - name: Install tools
         run: |
@@ -68,7 +70,16 @@ jobs:
             ls -lh work || true
           } > work/download.log 2>&1
           tail -80 work/download.log
-          test -n "$(find work -name 'source.*' ! -name 'download.log' | head -1)"
+          # Keep the log in the repo when download fails. Actions log storage is not reachable from the cutter.
+          if ! find work -name 'source.*' ! -name 'download.log' | grep -q .; then
+            cp work/download.log download-error.log
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add download-error.log
+            git commit -m "Save YouTube download log"
+            git push origin "HEAD:${GITHUB_REF#refs/heads/}"
+            exit 1
+          fi
 
       - name: Cut 30s clips
         run: python3 scripts/make_viral_clips.py work viral-clips fonts
