@@ -5,71 +5,53 @@ x-content-type-options: nosniff
 cache-control: no-cache, no-store, max-age=0, must-revalidate
 pragma: no-cache
 expires: Mon, 01 Jan 1990 00:00:00 GMT
-date: Tue, 08 Dec 2026 11:36:34 GMT
+date: Tue, 08 Dec 2026 11:38:50 GMT
 content-length: 0
 p3p: CP="This is not a P3P policy! See http://support.google.com/accounts/answer/151657?hl=en for more info."
 x-frame-options: SAMEORIGIN
 strict-transport-security: max-age=31536000
-permissions-policy: ch-ua-arch=*, ch-ua-bitness=*, ch-ua-full-version=*, ch-ua-full-version-list=*, ch-ua-model=*, ch-ua-wow64=*, ch-ua-form-factors=*, ch-ua-platform=*, ch-ua-platform-version=*
-report-to: {"group":"youtube_main","max_age":2592000,"endpoints":[{"url":"https://csp.withgoogle.com/csp/report-to/youtube_main"}]}
 origin-trial: AmhMBR6zCLzDDxpW+HfpP67BqwIknWnyMOXOQGfzYswFmJe+fgaI6XZgAzcxOrzNtP7hEDsOo1jdjFnVr2IdxQ4AAAB4eyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJXZWJWaWV3WFJlcXVlc3RlZFdpdGhEZXByZWNhdGlvbiIsImV4cGlyeSI6MTc1ODA2NzE5OSwiaXNTdWJkb21haW4iOnRydWV9
 origin-trial: AiDEBptUfVeO93q48VdVMe/ubupazdAl8AaHP+NBzdnW8quUcHdzJUyGSfrmtpKJu7EOvwRp9ug2rEo3XU+WMAMAAAB2eyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJEZXZpY2VCb3VuZFNlc3Npb25DcmVkZW50aWFsczIiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlfQ==
 origin-trial: Ao9lPbOYlYWEB+SVHe5mV2bIoTe0cN+xJ2b6VhNakYPBFQ5MGU1Eg+nxeSLMbqnFlr2xj72d2bsU3ei2gfOpKg8AAABreyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJDb25uZWN0aW9uQWxsb3dsaXN0IiwiZXhwaXJ5IjoxNzg4ODI1NjAwLCJpc1N1YmRvbWFpbiI6dHJ1ZX0=
-content-security-policy: require-trusted-types-for 'script'
-content-security-policy: base-uri 'self';object-src 'none';script-src 'nonce-jZzwSniz1XqSSaN4_BWWdw' 'unsafe-inline' 'strict-dynamic' https: http: 'unsafe-eval';report-uri https://csp.withgoogle.com/csp/youtube_main/strict
+permissions-policy: ch-ua-arch=*, ch-ua-bitness=*, ch-ua-full-version=*, ch-ua-full-version-list=*, ch-ua-model=*, ch-ua-wow64=*, ch-ua-form-factors=*, ch-ua-platform=*, ch-ua-platform-version=*
 cross-origin-opener-policy: same-origin-allow-popups; report-to="youtube_main"
+content-security-policy: require-trusted-types-for 'script'
+content-security-policy: base-uri 'self';object-src 'none';script-src 'nonce-NDdi1_8n9GFxrU_1Pd_b8Q' 'unsafe-inline' 'strict-dynamic' https: http: 'unsafe-eval';report-uri https://csp.withgoogle.com/csp/youtube_main/strict
 accept-ch: Sec-CH-Viewport-Width, Sec-CH-DPR, Device-Memory
 vary: Sec-CH-Viewport-Width, Sec-CH-DPR, Device-Memory
-reporting-endpoints: crash-reporting="/web-reports?context=eJwNzn9M1HUcx3GO58bUE7kfyN331-dzIZXOHYNLr7Vah9NYudGszNgORX6J4AE3OFDIkElbOukHrakgEpkhWToNa20MsglhcVuJK2iLWq5mbijESMtS-vzx2N7v997v195LZpMynq62FTxca2vLjdlu98Zsz35fb5v2NdjC6Q22bkd-4p6ZJYRX29m1xk5lgZ3PTtkZ-MTO1HU7gx3JFF1LZtPoMtqVW_eWYW9IofNgCp5vUhjMcDB-zEHVGQc_3XGwfa2TN5SuF51MFTrJK3dinHVi3nCysNFFXtjFvTYXT4yr2nDze4ub3Ek3CzNu3plz09yRyvRoKtXxVI4nLGdD2nLeKkkjHkmjb38a84keGpI9XFzlIdDuYXzOw-t_e9jk9fK88LK928vkD15WujTmX9AYLdJ4u1nj9j6N945o9B7TCPZpLLqgcWBAza5oVE1rNPyr0W_o8KBOf7ZOqE0n_4zOS5_rHLqpc1fpmdVZ5zZIyTAIRQ085w32DBjsVUJ_GSRvNSmrNHmk0STUYvJoq8n9V016Dprkt5n0d5isf9-k6QOT-JDJjksm-h2TGiX9P5OTukXTNouRVosvD1g8ecTi3AmLpQMWw0pcqRiyyP7Cwn_RIudbi7tXLMauWrRds4jetNi2WLBTCEaUYJagU7EeE3xVIMgtFVytEZTXCbqUD2OC1-oFqfsEe5WjxwWJ7wrWnBSElXYl2CuYPC3Y_JHgdL_ggQuCDYOCw0pkWHDrsurHBDIu2KJUK1FFzAhsfwruLwhaFku6XJKIW3LDI9mtS3oNSa4paV4hyQtJflOKciQ_r5dEn5KMPSMJbpSszpMc3izZlS85VCC5XK72KiXeiKRKqauTbG2SFL8sCb8i-bVV3XZK3F2S6z2SylMS-iR_KBNnJSvOS6Y-VVlDklVjkpVxyeNK43eS7gnJiUmV96NkeFYyrzw3p37-R6ItqD-VkQQfb_p8rEv30RrwsT_Hh7XFx85SH7aHEpK-zkxIci1ddGnil8kkR9-5j8dt6f7GmvpYfXFZ5u6yYv-O2prqmL-sutRfUlsRqygpihQGsgLB7EBWMDNrbWE0638nUxR8"
+report-to: {"group":"youtube_main","max_age":2592000,"endpoints":[{"url":"https://csp.withgoogle.com/csp/report-to/youtube_main"}]}
+reporting-endpoints: crash-reporting="/web-reports?context=eJwNzn9M1WUUx3Eu741URO4vuPd77_f7PN_ASikY3BJnbYLzx8qNZpbGhoaA_IwuN7hgoCGTtnRQE9dyIBGZItrSCKdtDKQloHZbyWbdtpzlaEZDISKMnNDzx2s7z9k5n_Ms-eqR5c_7LTufqLQ0bwpaZruClgmzxpKTUGPpsGZHvjW5hJwno7lwKpq-L6O5eSea_tYY8m7HsGVkGS3KvYfLiK6Jpe1QLK5rsfQvt7Imy8roMSuLzln55b6V91fZaN9m42aujaxiG96zNvRxGwub7WTl2PksYOdhs53nRtXb66Ao08HvDQ42hR0sTDr4YNpBfauTGx1OJkac-ENOAnecfBQRx4b4OA4XxBMqj6f7QDwzkS5qYlwMrnTha3ExOu3ivX9dbHG72Src_JrnZleHm_CPbswHblYqK-waMy9rjORpHKnXmN2v8clRja5jGn-e1Ejv1lh0XuNgn-pf13hjQqPmgcYlu4derwce83AxSdVpHuYqPWQ0e3j1cw9JYx6a7nr4T-mc8rDO4SUj4MXV46W2z8s-Ze0_XgrLdJ6u1clo0FndqDP_jk7nIZ3sZp3eVp31n-rUndQJDegUfaMz9bdOxX0d74LOCY9B3WsGQ40GXx80WHvUoLjVYFu7wRfHDZb2GYSUXQMGpUraJYOnBg0yvzcwrxvMKc23Dd68a5C7WFAiBENKVYogPVXQpuhrBMM7BL4CQXGVoF05HRS8Wy14aa_AuV-wT4n8WPDMCUGLkt4lCJ9RdY_gTK_g0fOCuAuCDf2C8suCpmHBvSsCGRIkKdsVvxJQxKTA8pegYF4wvyBoWCwZtkna7ZJyh2TcJdnjkXR5JRt1yeUESX2iJCtDMqbkZUpurZcENkpCL0jSN0uSsiQfviJ5PVvStENypVjNlUnc5SpTqaqS7KyT5O-V5Lyt9pTfGiXftkns7ZI_OiVlpyR0q_uK_7QkfFaS2KPyBiQlg5IbVyUrQpJnldofJLNKx0-S42GV_bNk9bj665RkRtk6LSmak2gLkheVoQiTc8LEK00OmybrEky-SzRp9JkcyDQxtpuU7DaxPB4RdTUlIsq-dNG18K1wlLWhbexiZEJybUV1sDq_MGVPYX5yUWWFP5hc6N-dXFBZGiwtyCvP9aX60tN8qekpqatyA6n_A-SUKc4"
 document-policy: include-js-call-stacks-in-crash-reports
 server: ESF
 x-xss-protection: 0
-set-cookie: __Secure-YNID=CtwBCAUSjgEBDB6PDDN9QPg_WIZPJ4PAz2tBmVTt-o_KGWl2KuUP_z0TLgB3sVXSPZAk5RqRtFO2Kd6tEPq9BjR0Xndx_WWG6ckYqUff87P8YqbSSbqTDuouEd7SHIQGN_Eb9k0KqRkC1EmR2Sbzbf1eUuzhXxralSJ0f_7UF-xScQytymjBz_pfee6KBAmjr-a557OOKAUyRQEcWPVq88d9WyHCGbpdkC6jEUQvgnzYjOBkUZHPT6IpvQBPaJYKenFK0U5iha9np1-r8OK-AQTFWIg31-9UK7pkKMrVDA; expires=Sun, 06-Jun-2027 11:36:34 GMT; path=/; domain=.youtube.com; Secure; HttpOnly; SameSite=none
-set-cookie: GPS=1; Domain=.youtube.com; Expires=Tue, 08-Dec-2026 12:06:35 GMT; Path=/; Secure; HttpOnly
-set-cookie: YSC=EozjZ-DRBps; Domain=.youtube.com; Path=/; Secure; HttpOnly; SameSite=none
-set-cookie: __Secure-ROLLOUT_TOKEN=CKGh7Iums4HE0AEQqJe3idzDmAMYqJe3idzDmAM%3D; Domain=youtube.com; Expires=Sun, 06-Jun-2027 11:36:35 GMT; Path=/; Secure; HttpOnly; SameSite=none; Partitioned
-set-cookie: __Secure-YEC=; Domain=.youtube.com; Expires=Wed, 13-Mar-2024 11:36:35 GMT; Path=/; Secure; HttpOnly; SameSite=lax
-=== yt-dlp verbose ===
-[debug] Command-line config: ['-v', '--no-playlist', '--retries', '3', '--fragment-retries', '3', '--js-runtimes', 'node', '--extractor-args', 'youtube:player_client=default,web,android', '-f', 'bv*[height<=720]+ba/b[height<=720]/b', '--merge-output-format', 'mp4', '--write-subs', '--write-auto-subs', '--sub-langs', 'kn,en', '--sub-format', 'json3/vtt/best', '-o', 'work/source.%(ext)s', 'https://www.youtube.com/watch?v=R0zbytysdzs']
-[debug] Encodings: locale UTF-8, fs utf-8, pref UTF-8, out utf-8 (No ANSI), error utf-8 (No ANSI), screen utf-8 (No ANSI)
-[debug] yt-dlp version stable@2026.12.06 from yt-dlp/yt-dlp [7912b5ffb] (pip)
-[debug] Python 3.14.4 (CPython x86_64 64bit) - Linux-7.0.0-1018-aws-x86_64-with-glibc2.43 (OpenSSL 3.5.5 27 Jan 2026, glibc 2.43)
-[debug] exe versions: ffmpeg 8.0.1 (setts), ffprobe 8.0.1
-[debug] Optional libraries: certifi-2026.01.04, requests-2.32.5, sqlite3-3.46.1, urllib3-2.6.3
-[debug] JS runtimes: node-24.22.3
-[debug] Proxy map: {}
-[debug] Request Handlers: urllib, requests
-[debug] Plugin directories: none
-[debug] Loaded 1746 extractors
-[debug] [youtube] [pot] PO Token Providers: none
-[debug] [youtube] [pot] PO Token Cache Providers: memory
-[debug] [youtube] [pot] PO Token Cache Spec Providers: webpo
-[debug] [youtube] [jsc] JS Challenge Providers: bun (unavailable), deno (unavailable), node, quickjs (unavailable)
-[youtube] Extracting URL: https://www.youtube.com/watch?v=R0zbytysdzs
-[youtube] R0zbytysdzs: Downloading webpage
-[youtube] R0zbytysdzs: Downloading tv samsung client config
-[debug] [youtube] Forcing "tv" player JS variant for player 65ba00d2
-        original url = /s/player/65ba00d2/tv-player-ias.vflset/tv-player-ias.js
-[youtube] R0zbytysdzs: Downloading player 65ba00d2-tv
-[youtube] R0zbytysdzs: Downloading tv samsung player API JSON
-[debug] [youtube] R0zbytysdzs: tv_samsung player response playability status: LOGIN_REQUIRED
-[youtube] R0zbytysdzs: Downloading visionos player API JSON
-[debug] [youtube] R0zbytysdzs: visionos player response playability status: LOGIN_REQUIRED
-[debug] [youtube] Forcing "tv" player JS variant for player 65ba00d2
-        original url = /s/player/65ba00d2/player_es6.vflset/en_US/base.js
-[debug] [youtube] R0zbytysdzs: web player response playability status: LOGIN_REQUIRED
-[youtube] R0zbytysdzs: Downloading android player API JSON
-[debug] [youtube] R0zbytysdzs: android player response playability status: LOGIN_REQUIRED
-WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
-ERROR: [youtube] R0zbytysdzs: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-  File "/home/runner/.local/lib/python3.14/site-packages/yt_dlp/extractor/common.py", line 760, in extract
-    ie_result = self._real_extract(url)
-  File "/home/runner/.local/lib/python3.14/site-packages/yt_dlp/extractor/youtube/_video.py", line 4168, in _real_extract
-    self.raise_no_formats(reason, expected=True)
-    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/.local/lib/python3.14/site-packages/yt_dlp/extractor/common.py", line 1267, in raise_no_formats
-    raise ExtractorError(msg, expected=expected, video_id=video_id)
-
+set-cookie: __Secure-YNID=CuABCAUSkgEBrdpOCS_U2zdkmfagtwgcHSSMHgXlXo5NbZfUf4OKgZzj5RO7uWPyhGTd3SHS3tj2JQKGz9qqK62QMciX1l-2CbOAkNhrGPfyyIstNnhPa2gWH32cyR_-tBGMUccwbPB5etzfkE67c5FoCxiIINTegCD6XU9eONmIFAt80TE2zw-qQ5pzGuxmCc669C8dcuERMSgFMkUBzx8w6oBnmnGIKQRYSyHsshpXWbTU6Q_1k1K7OqhnleRp0G7qCvXQEkCmCbcnQWx0Sd5aVLJciu3mIbR04Lmg0T2Xdwc; expires=Sun, 06-Jun-2027 11:38:50 GMT; path=/; domain=.youtube.com; Secure; HttpOnly; SameSite=none
+set-cookie: GPS=1; Domain=.youtube.com; Expires=Tue, 08-Dec-2026 12:08:50 GMT; Path=/; Secure; HttpOnly
+set-cookie: YSC=6wZng5G_pQA; Domain=.youtube.com; Path=/; Secure; HttpOnly; SameSite=none
+set-cookie: __Secure-ROLLOUT_TOKEN=CMSL6c6wytCeARD-x_HJ3MOYAxj-x_HJ3MOYAw%3D%3D; Domain=youtube.com; Expires=Sun, 06-Jun-2027 11:38:50 GMT; Path=/; Secure; HttpOnly; SameSite=none; Partitioned
+set-cookie: __Secure-YEC=; Domain=.youtube.com; Expires=Wed, 13-Mar-2024 11:38:50 GMT; Path=/; Secure; HttpOnly; SameSite=lax
+=== mirror download ===
+== invidious https://yt.chocolatemoo53.com
+ title: Social Media Trolls Nodi Mummy Reaction🥹| Gold Shopping Yake😭 length: 1323
+ no combined formatStreams
+== invidious https://inv.nadeko.net
+ FAIL https://inv.nadeko.net HTTPError HTTP Error 403: Forbidden
+== invidious https://yewtu.be
+ FAIL https://yewtu.be HTTPError HTTP Error 403: Forbidden
+== invidious https://invidious.nerdvpn.de
+ FAIL https://invidious.nerdvpn.de HTTPError HTTP Error 403: Forbidden
+== piped https://pipedapi.kavin.rocks
+ FAIL https://pipedapi.kavin.rocks HTTPError HTTP Error 403: Forbidden
+== piped https://pipedapi.leptons.xyz
+ FAIL https://pipedapi.leptons.xyz HTTPError HTTP Error 502: Bad Gateway
+== piped https://pipedapi.adminforge.de
+ FAIL https://pipedapi.adminforge.de HTTPError HTTP Error 410: Gone
+== piped https://pipedapi.nosebs.ru
+ FAIL https://pipedapi.nosebs.ru URLError <urlopen error [Errno -2] Name or service not known>
+== piped https://api.piped.private.coffee
+ FAIL https://api.piped.private.coffee HTTPError HTTP Error 500: Internal Server Error
+== piped https://pipedapi.reallyaweso.me
+ FAIL https://pipedapi.reallyaweso.me JSONDecodeError Expecting value: line 1 column 1 (char 0)
+all mirrors failed
 === exit 1 ===
 total 8.0K
--rw-r--r-- 1 runner runner 7.7K Dec  8 11:36 download.log
+-rw-r--r-- 1 runner runner 5.5K Dec  8 11:39 download.log
