@@ -113,33 +113,81 @@ def save_caption(url: str, base: str) -> None:
         print(" caption bytes", dest.stat().st_size, flush=True)
 
 
+def summarize(streams: list[dict]) -> None:
+    for stream in streams[:12]:
+        url = stream.get("url") or ""
+        host = url.split("/")[2] if url.startswith("http") else "?"
+        print(
+            "  fmt",
+            stream.get("qualityLabel") or stream.get("quality") or stream.get("audioQuality"),
+            stream.get("container") or stream.get("type"),
+            "itag", stream.get("itag"),
+            "host", host,
+            flush=True,
+        )
+
+
+def save_captions(info: dict, base: str) -> None:
+    caps = list(info.get("captions") or [])
+    caps.sort(key=lambda c: 0 if str(c.get("languageCode", "")).startswith("kn") else 1 if str(c.get("languageCode", "")).startswith("en") else 2)
+    print(" captions", [(c.get("languageCode"), c.get("label")) for c in caps[:6]], flush=True)
+    if caps and caps[0].get("url"):
+        save_caption(caps[0]["url"], base)
+
+
+def merge(video: Path, audio: Path, dest: Path) -> None:
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-i", str(video), "-i", str(audio),
+            "-c", "copy", "-movflags", "+faststart", str(dest),
+        ],
+        check=True,
+    )
+
+
 def try_invidious(base: str) -> bool:
     print(f"== invidious {base}", flush=True)
-    info = json.loads(get(f"{base}/api/v1/videos/{VIDEO_ID}", timeout=50))
+    info = None
+    for suffix in ("?local=true", ""):
+        try:
+            info = json.loads(get(f"{base}/api/v1/videos/{VIDEO_ID}{suffix}", timeout=50))
+            print(" payload", suffix or "direct", "keys", sorted(info.keys()), flush=True)
+            if info.get("formatStreams") or info.get("adaptiveFormats"):
+                break
+        except Exception as exc:
+            print(" payload failed", suffix, exc, flush=True)
+    if not info:
+        return False
     print(" title:", info.get("title"), "length:", info.get("lengthSeconds"), flush=True)
-    streams = list(info.get("formatStreams") or [])
-    streams.sort(key=lambda s: quality_rank(str(s.get("qualityLabel") or s.get("quality") or "")))
-    if not streams:
-        print(" no combined formatStreams", flush=True)
-        return False
-    stream = streams[0]
-    url = stream.get("url")
-    if not url:
-        print(" stream missing url", flush=True)
-        return False
-    print(" stream", stream.get("qualityLabel"), stream.get("container") or stream.get("type"), flush=True)
+    combined = list(info.get("formatStreams") or [])
+    adaptive = list(info.get("adaptiveFormats") or [])
+    print(" combined", len(combined), "adaptive", len(adaptive), flush=True)
+    summarize(combined + adaptive)
     dest = OUT / "source.mp4"
-    curl(url, dest)
+    if combined:
+        combined.sort(key=lambda s: quality_rank(str(s.get("qualityLabel") or s.get("quality") or "")))
+        url = combined[0].get("url")
+        if not url:
+            return False
+        curl(url, dest)
+    else:
+        videos = [s for s in adaptive if s.get("url") and "audio" not in str(s.get("type", "")).lower() and s.get("qualityLabel")]
+        audios = [s for s in adaptive if s.get("url") and ("audio" in str(s.get("type", "")).lower() or s.get("audioQuality"))]
+        videos = [s for s in videos if "avc1" in str(s.get("type", "")).lower() or "mp4" in str(s.get("container", "")).lower() or "video/mp4" in str(s.get("type", "")).lower()] or videos
+        videos.sort(key=lambda s: quality_rank(str(s.get("qualityLabel") or "")))
+        audios.sort(key=lambda s: 0 if "mp4" in str(s.get("type", "")).lower() or "m4a" in str(s.get("container", "")).lower() else 1)
+        if not videos or not audios:
+            print(" missing video or audio adaptive stream", flush=True)
+            return False
+        print(" picking", videos[0].get("qualityLabel"), audios[0].get("audioQuality") or audios[0].get("type"), flush=True)
+        curl(videos[0]["url"], OUT / "video.mp4")
+        curl(audios[0]["url"], OUT / "audio.m4a")
+        merge(OUT / "video.mp4", OUT / "audio.m4a", dest)
     print(" downloaded", dest.stat().st_size, "duration", duration(dest), flush=True)
     if not good_video(dest):
         dest.unlink(missing_ok=True)
         return False
-    caps = info.get("captions") or []
-    caps.sort(key=lambda c: 0 if str(c.get("languageCode", "")).startswith("kn") else 1 if str(c.get("languageCode", "")).startswith("en") else 2)
-    if caps and caps[0].get("url"):
-        save_caption(caps[0]["url"], base)
-    else:
-        print(" no captions in API payload", flush=True)
+    save_captions(info, base)
     return True
 
 
