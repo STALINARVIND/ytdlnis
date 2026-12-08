@@ -74,7 +74,29 @@ jobs:
           fi
 
       - name: Cut 30s clips
-        run: python3 scripts/make_viral_clips.py work viral-clips fonts
+        run: |
+          set +e
+          python3 scripts/make_viral_clips.py work viral-clips fonts > work/cut.log 2>&1
+          code=$?
+          tail -40 work/cut.log
+          if [ "$code" != 0 ]; then
+            cp work/cut.log cut-error.log
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add cut-error.log
+            git commit -m "Save clip render log"
+            git push origin "HEAD:${GITHUB_REF#refs/heads/}"
+            exit "$code"
+          fi
+
+      - name: Publish clips to the branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f viral-clips/*.mp4 viral-clips/*.jpg viral-clips/CLIPS.md viral-clips/selection.json viral-clips/timeline.txt
+          git commit -m "Add 30-second viral clips from the vlog"
+          git push origin "HEAD:${GITHUB_REF#refs/heads/}"
 
       - name: Upload download log
         if: always()

@@ -265,46 +265,57 @@ def build_frames(clip: dict, captions: list[dict], fonts: Path, tmp: Path) -> li
 
 
 def render_with_overlay(ffmpeg: str, src: Path, clip: dict, frames: list[tuple[Path, float, float]], out_path: Path) -> None:
+    # One alpha track is much faster than looping a PNG per caption line.
+    tmp = frames[0][0].parent
+    concat = tmp / "overlay.ffconcat"
+    lines = ["ffconcat version 1.0"]
+    for path, start, end in frames:
+        lines.append(f"file '{path.resolve().as_posix()}'")
+        lines.append(f"duration {max(0.05, end - start):.3f}")
+    lines.append(f"file '{frames[-1][0].resolve().as_posix()}'")
+    concat.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    overlay = tmp / "overlay.mov"
+    pack = subprocess.run(
+        [
+            ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(concat),
+            "-c:v", "qtrle", "-pix_fmt", "argb", "-r", "8", str(overlay),
+        ],
+        text=True,
+        capture_output=True,
+    )
+    if pack.returncode != 0:
+        raise SystemExit(pack.stderr[-3000:])
     fc = (
         "[0:v]split=2[vbg][vfg];"
         "[vbg]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,"
-        "gblur=sigma=10,scale=1080:1920:flags=bilinear,eq=brightness=-0.08:saturation=1.15[bg];"
-        "[vfg]scale=1080:-2:flags=lanczos[fg];"
-        "[bg][fg]overlay=(W-w)/2:(H-h)/2-30:format=auto[base]"
+        "gblur=sigma=8,scale=1080:1920:flags=bilinear,eq=brightness=-0.08:saturation=1.15[bg];"
+        "[vfg]scale=1080:-2:flags=bilinear[fg];"
+        "[bg][fg]overlay=(W-w)/2:(H-h)/2-30:format=auto[base];"
+        "[base][1:v]overlay=0:0:format=auto[v]"
     )
     cmd = [
         ffmpeg, "-y",
         "-ss", f"{clip['start']:.3f}",
         "-t", "30",
         "-i", str(src),
-    ]
-    label = "base"
-    for i, (path, start, end) in enumerate(frames, start=1):
-        cmd.extend(["-loop", "1", "-t", "30", "-i", str(path)])
-        nxt = "v" if i == len(frames) else f"t{i}"
-        fc += (
-            f";[{label}][{i}:v]overlay=0:0:format=auto:"
-            f"enable='gte(t,{start:.3f})*lt(t,{end:.3f})'[{nxt}]"
-        )
-        label = nxt
-    cmd.extend([
+        "-i", str(overlay),
         "-filter_complex", fc,
         "-map", "[v]",
         "-map", "0:a:0?",
         "-c:v", "libx264",
-        "-preset", "veryfast",
-        "-crf", "22",
+        "-preset", "ultrafast",
+        "-crf", "23",
         "-pix_fmt", "yuv420p",
         "-r", "30",
         "-c:a", "aac",
-        "-b:a", "160k",
+        "-b:a", "128k",
         "-ac", "2",
-        "-ar", "48000",
-        "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:st=0:d=0.04,afade=t=out:st=29.7:d=0.3",
+        "-ar", "44100",
+        "-af", "volume=1.6,alimiter=limit=0.95,afade=t=out:st=29.7:d=0.3",
         "-movflags", "+faststart",
         "-t", "30",
         str(out_path),
-    ])
+    ]
     proc = subprocess.run(cmd, text=True, capture_output=True)
     if proc.returncode != 0:
         raise SystemExit(proc.stderr[-4000:])
