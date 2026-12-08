@@ -1,0 +1,86 @@
+name: Viral clips
+
+# One-off cutter for a 30s vertical clip pack. Safe to delete after the artifact is downloaded.
+on:
+  push:
+    paths:
+      - scripts/make_viral_clips.py
+      - scripts/overlay_text.py
+      - .github/workflows/viral-clips.yml
+  workflow_dispatch:
+
+concurrency:
+  group: viral-clips
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install -U yt-dlp pillow uharfbuzz freetype-py
+          yt-dlp --version
+          ffmpeg -version | head -1
+          node --version || true
+
+      - name: Fonts
+        run: |
+          set -euo pipefail
+          mkdir -p fonts
+          base=https://raw.githubusercontent.com/googlefonts/noto-fonts/main/hinted/ttf
+          curl -fsSL -o fonts/NotoSansKannada-Bold.ttf "$base/NotoSansKannada/NotoSansKannada-Bold.ttf"
+          curl -fsSL -o fonts/NotoSansKannada-Regular.ttf "$base/NotoSansKannada/NotoSansKannada-Regular.ttf"
+          curl -fsSL -o fonts/NotoSans-ExtraBold.ttf "$base/NotoSans/NotoSans-ExtraBold.ttf"
+          curl -fsSL -o fonts/NotoSans-Bold.ttf "$base/NotoSans/NotoSans-Bold.ttf"
+          ls -la fonts
+
+      - name: Download video and captions
+        run: |
+          set -euo pipefail
+          url="https://www.youtube.com/watch?v=R0zbytysdzs"
+          ok=0
+          for client in "android,web" "web_safari" "ios" "tv_embedded" "default"; do
+            echo "trying player client: $client"
+            rm -rf work
+            mkdir -p work
+            if yt-dlp --no-playlist --retries 5 --fragment-retries 5 \
+              --js-runtimes node \
+              --extractor-args "youtube:player_client=${client}" \
+              -f "bv*[height<=1080][vcodec^=avc1]+ba[ext=m4a]/bv*[height<=1080]+ba/b[height<=1080]/b" \
+              --merge-output-format mp4 \
+              --write-subs --write-auto-subs \
+              --sub-langs "kn,kn-IN,en,en-IN,hi" \
+              --sub-format "json3/vtt/best" \
+              -o "work/source.%(ext)s" \
+              "$url"; then
+              ok=1
+              break
+            fi
+          done
+          test "$ok" = 1
+          ls -lh work
+
+      - name: Cut 30s clips
+        run: python3 scripts/make_viral_clips.py work viral-clips fonts
+
+      - name: Upload clips
+        uses: actions/upload-artifact@v4
+        with:
+          name: viral-clips
+          path: |
+            viral-clips/**
+            work/*.json3
+            work/*.vtt
+          retention-days: 1
+          if-no-files-found: error
